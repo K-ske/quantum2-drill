@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>braket記法の計算ドリル 解答解説</title>
+<meta name="claude:search" content="ブラケット記法の計算ドリル。各問題の下をタップすると予備知識や途中式つきの解答解説が開く。量子ビット、ゲート、量子回路、テンソル積、エンタングルメントの練習帳。">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap">
+<style>
+:root{--bg:#fff8ef;--card:#fff;--fg:#2b2440;--mute:#6f678a;--line:#eee3d6;--warm:#fff4cc;--done:#12915a;--c:#e8590c;--shadow:0 4px 16px #7a4a1a14}
+@media (prefers-color-scheme:dark){:root{--bg:#17142a;--card:#221e3a;--fg:#f0edfa;--mute:#aea6cc;--line:#38325a;--warm:#3a3220;--done:#4fd69a;--shadow:none}}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.85 "M PLUS Rounded 1c",system-ui,sans-serif}
+main{max-width:720px;margin:auto;padding:14px 12px 80px}
+header{background:linear-gradient(135deg,#ff7a45,#e8467c 50%,#7b4ce0);color:#fff;border-radius:22px;padding:22px 18px}
+h1{font-size:1.5rem;line-height:1.5;margin:0;font-weight:800}header p{margin:6px 0 0;font-weight:700}
+.bar{position:sticky;top:0;z-index:2;background:var(--bg);padding:8px 0;border-bottom:1px solid var(--line)}
+.meter{height:12px;background:var(--line);border-radius:9px;overflow:hidden}.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffb020,#ff6b4a,#c84bd0);transition:width .5s}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}#msg{flex:1 1 100%;font-weight:700;font-size:.9rem}
+button{font:700 .85rem/1.4 inherit;font-family:inherit;padding:7px 14px;border-radius:30px;border:2px solid var(--c);background:var(--card);color:var(--c);cursor:pointer}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}nav a{background:var(--c);color:#fff;border-radius:30px;padding:3px 14px;font-weight:700;text-decoration:none;font-size:.9rem}
+.stage{--c:#c2410c}
+.t0{--c:#d9480f}.t1{--c:#c2255c}.t2{--c:#9c36b5}.t3{--c:#6741d9}.t4{--c:#3b5bdb}.t5{--c:#1971c2}.t6{--c:#0c8599}.t7{--c:#087f5b}.t8{--c:#2b8a3e}.t9{--c:#a86400}
+@media (prefers-color-scheme:dark){.t0{--c:#ff8c5a}.t1{--c:#ff7eab}.t2{--c:#e08af5}.t3{--c:#a993ff}.t4{--c:#8aa2ff}.t5{--c:#6cbcff}.t6{--c:#4fd5e8}.t7{--c:#45d6a8}.t8{--c:#7ddc8c}.t9{--c:#ffc14d}nav a{color:#17142a}}
+h2{font-size:1.2rem;margin:40px 0 8px;scroll-margin-top:100px;color:var(--c);font-weight:800;border-bottom:4px solid var(--c);padding-bottom:4px}h2 small{display:block;color:var(--mute);font-size:.8rem}
+.card,.know{background:var(--card);border-radius:16px;padding:6px 16px;margin:14px 0;box-shadow:var(--shadow);border:1px solid var(--line);overflow:hidden}
+.know{border:2px dashed var(--c)}.card{border-left:7px solid var(--c)}
+h3{font-size:1.05rem;color:var(--c);margin:10px 0 0;font-weight:800}
+details{border-top:1px solid var(--line);margin:0 -16px;padding:0 16px}
+summary{cursor:pointer;padding:11px 0;font-weight:800;color:var(--c)}
+details.hint[open]{background:var(--warm)}p{margin:10px 0}
+.pt{background:var(--warm);border-radius:10px;padding:8px 12px}
+.ok{margin:8px 0 10px;width:100%;border-color:var(--done);color:var(--done)}
+.card.done{border-left-color:var(--done)}.done .ok{background:var(--done);color:var(--card)}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0;margin:.7em 0}.katex{font-size:1.05em}
+.qcw{overflow-x:auto}.qc{display:block;margin:8px auto}.qc path{stroke:currentColor;stroke-width:1.5;fill:none}
+.qc .box{fill:var(--card);stroke:currentColor;stroke-width:1.5}.qc .dot,.qc text{fill:currentColor}
+.qc text{font-size:15px}.qc .g{font-style:italic}.qc .sub{font-size:10px}
+
+:root{color-scheme:dark;--bg:#000;--card:#111114;--fg:#f2f2f5;--mute:#a5a5b0;--line:#2c2c34;--warm:#26210f;--done:#4fd69a;--shadow:none}
+.t0{--c:#ff8c5a}.t1{--c:#ff7eab}.t2{--c:#e08af5}.t3{--c:#a993ff}.t4{--c:#8aa2ff}.t5{--c:#6cbcff}.t6{--c:#4fd5e8}.t7{--c:#45d6a8}.t8{--c:#7ddc8c}.t9{--c:#ffc14d}
+nav a{color:#000}button{--c:#ff8c5a}
+header{background:none;color:var(--fg);padding:14px 4px 4px}
+.head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}.head h3{margin:0}
+.chk{display:flex;align-items:center;gap:6px;min-height:40px;padding-left:12px;cursor:pointer;font-size:.85rem;color:var(--mute)}
+.chk input{width:24px;height:24px;margin:0;accent-color:#2fbf80;cursor:pointer}
+.card.done{border-left-color:var(--done)}.done .chk{color:var(--done)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><main>
+<header><h1>braket記法の計算ドリル<br>解答・解説つき</h1>
+<p>量子力学2（量子情報）　全49問。</p></header>
+<nav><a class="t0" href="#s0">第0段</a><a class="t1" href="#s1">第1段</a><a class="t2" href="#s2">第2段</a><a class="t3" href="#s3">第3段</a><a class="t4" href="#s4">第4段</a><a class="t5" href="#s5">第5段</a><a class="t6" href="#s6">第6段</a><a class="t7" href="#s7">第7段</a><a class="t8" href="#s8">第8段</a><a class="t9" href="#s9">第9段</a></nav>
+<div class="bar"><div class="meter"><i id="fill"></i></div><div class="row"><span id="msg" aria-live="polite"></span><button type="button" id="openAll">解答をすべて開く</button><button type="button" id="closeAll">すべて閉じる</button></div></div>
+<div class="know"><h3>記法の約束</h3><ul>
+<li>$\k0=\pmqty{1\\0},\ \k1=\pmqty{0\\1}$</li><li>$\dagger$：エルミート共役（転置＋複素共役）</li>
+<li>$\k{ab}_{A,B}=\k a_A\otimes\k b_B$</li><li>$X_A$ は A だけに作用（$X_A\otimes I_B$）</li><li>$UV\k\psi$ は右の $V$ が先</li></ul></div>
+<div class="stage t0"><h2 id="s0">第0段：ケットと列ベクトル<small>準備</small></h2><div class="know"><h3>この段の予備知識</h3>
+<p>$\k0=\pmqty{1\\0},\quad \k1=\pmqty{0\\1}$</p>
+<p>したがって $\alpha\k0+\beta\k1=\pmqty{\alpha\\\beta}$。$\k0$ の係数が上、$\k1$ の係数が下。</p></div>
+<section class="card" data-id="0-1"><div class="head"><h3>問題 0-1</h3><label class="chk"><input type="checkbox" class="ok" aria-label="問題 0-1 のチェック">チェック</label></div><div>次の状態を列ベクトルで書け。
+<p>(a) $\s(\k0+\k1)$<br>(b) $\s(\k0-i\k1)$<br>(c) $\sqrt{\frac13}\k0+i\sqrt{\frac23}\k1$</p></div><details class="hint"><summary>予備知識（ヒント）</summary><div>係数をそのまま縦に並べる。共通の定数はベクトルの外に出してよい。マイナスや $i$ も係数に含める。</div></details><details class="sol"><summary>解答・解説</summary><div><p><b>(a)</b> $$\s(\k0+\k1)=\s\left[\pmqty{1\\0}+\pmqty{0\\1}\right]=\s\pmqty{1\\1}$$</p>
+<p><b>(b)</b> $\k1$ の係数は $-i$。
+$$\s\left[\pmqty{1\\0}-i\pmqty{0\\1}\right]=\s\pmqty{1\\-i}$$</p>
+<p><b>(c)</b> $$\sqrt{\tfrac13}\pmqty{1\\0}+i\sqrt{\tfrac23}\pmqty{0\\1}=\pmqty{\sqrt{1/3}\\ i\sqrt{2/3}}$$</p></div></details></section>
+<section class="card" data-id="0-2"><div class="head"><h3>問題 0-2</h3><label class="chk"><input type="checkbox" class="ok" aria-label="問題 0-2 のチェック">チェック</label></div><div>次の列ベクトルを $\k0,\k1$ を用いて書け。$$\pmqty{3/5\\-4i/5}$$</div><details class="hint"><summary>予備知識（ヒント）</summary><div>上の成分が $\k0$ の係数、下の成分が $\k1$ の係数。</div></details><details class="sol"><summary>解答・解説</summary><div>$$\begin{aligned}\pmqty{3/5\\-4i/5}&amp;=\frac35\pmqty{1\\0}-\frac{4i}{5}\pmqty{0\\1}\\&amp;=\frac35\k0-\frac{4i}{5}\k1\end{aligned}$$</div></details></section>
+</div>
+<div class="stage t1"><h2 id="s1">第1段：ブラと内積<small>→演習問題2</small></h2><div class="know"><h3>この段の予備知識</h3>
+<p>ブラはケットのエルミート共役（<b>転置して複素共役</b>）：$\bra\psi=(\k\psi)^\dagger$</p>
+<p>$(a\k0+b\k1)^\dagger=a^*\bra0+b^*\bra1$</p>
+<p>基底の内積：$\ip{a}{b}=\delta_{a,b}$（同じなら1、違えば0）</p>
+<p>規格化：$\ip\psi\psi=1$</p></div>
+<section class="card" data-id="1-1"><div class="head"><h3>問題 1-1</h3><label class="chk"><input type="checkbox" class="ok" aria-label="問題 1-1 のチェック">チェック</label></div><div>$\k\psi=a\k0+b\k1\ (a,b\in\mathbb C)$ とする。$\bra\psi$ を行ベクトルで書き、さらに $\bra0=(\k0)^\dagger,\ \bra1=(\k1)^\dagger$ を用いて表せ。</div><details class="hint"><summary>予備知識（ヒント）</summary><div>$\dagger$ は「縦を横にする」と「$*$（$i\to -i$）を付ける」の2つを同時に行う。</div></details><details class="sol"><summary>解答・解説</summary><div><p>まず列ベクトルにする：$\k\psi=\pmqty{a\\b}$。転置して各成分の複素共役をとると
+$$\bra\psi=\pmqty{a\\b}^\dagger=\pmqty{a^*&amp;b^*}$$</p>
+<p>これを基底の行ベクトルに分ける：
+$$\begin{aligned}\pmqty{a^*&amp;b^*}&amp;=a^*\pmqty{1&amp;0}+b^*\pmqty{0&amp;1}\\&amp;=a^*\bra0+b^*\bra1\end{aligned}$$</p>
+<p class="pt">ケットをブラに直すとき、係数は複素共役になる。</p></div></details></section>
+<section class="card" data-id="1-2"><div class="head"><h3>問題 1-2</h3><label class="chk"><input type="checkbox" class="ok" aria-label="問題 1-2 のチェック">チェック</label></div><div>$\k v=\s(\k0+i\k1)$ について、$(\k v)^\top\k v$ と $(\k v)^\dagger\k v$ をそれぞれ計算せよ。状態の「長さ」を正しく与えるのはどちらか。</div><details class="hint"><summary>予備知識（ヒント）</summary><div>行ベクトル×列ベクトル：$\pmqty{x&amp;y}\pmqty{z\\w}=xz+yw$。$i^2=-1$。$\top$ は転置だけ。</div></details><details class="sol"><summary>解答・解説</summary><div><p>転置の場合（$i$ はそのまま）：
+$$\begin{aligned}(\k v)^\top\k v&amp;=\frac12\pmqty{1&amp;i}\pmqty{1\\i}\\&amp;=\frac12(1\cdot1+i\cdot i)=\frac12(1-1)=0\end{aligned}$$</p>
+<p>エルミート共役の場合（$i\to-i$）：
+$$\begin{aligned}(\k v)^\dagger\k v&amp;=\frac12\pmqty{1&amp;-i}\pmqty{1\\i}\\&amp;=\frac12(1-i^2)=\frac12(1+1)=1\end{aligned}$$</p>
+<p class="pt">正しいのは $\dagger$ の方。転置だけでは零でないベクトルの長さが0になってしまう。これがブラを $\dagger$ で定義する理由。</p></div></details></section>
+<section class="card" data-id="1-3"><div class="head"><h3>問題 1-3</h3><label class="chk"><input type="checkbox" class="ok" aria-label="問題 1-3 のチェック">チェック</label></div><div>$\ip00,\ \ip01,\ \ip10,\ \ip11$ を行ベクトルと列ベクトルの積として計算せよ。</div><details class="hint"><summary>予備知識（ヒント）</summary><div>$\bra0=\pmqty{1&amp;0},\ \bra1=\pmqty{0&amp;1}$</div></details><details class="sol"><summary>解答・解説</summary><div>$$\begin{aligned}
+\ip00&amp;=\pmqty{1&amp;0}\pmqty{1\\0}=1\cdot1+0\cdot0=1\\
+\ip01&amp;=\pmqty{1&amp;0}\pmqty{0\\1}=1\cdot0+0\cdot1=0\\
+\ip10&amp;=\pmqty{0&amp;1}\pmqty{1\\0}=0\cdot1+1\cdot0=0\\
+\ip11&amp;=\pmqty{0&amp;1}\pmqty{0\\1}=0\cdot0+1\cdot1=1
+\end{aligned}$$<p class="pt">まとめると $\ip ab=\delta_{a,b}$。以後はこの式だけで内積が計算できる。</p></div></details></section>
+<section class="card" data-id="1-4"><div class="head"><h3>問題 1-4</h3><label class="chk"><input type="checkbox" class="ok" aria-label="問題 1-4 のチェック">チェック</label></div><div>$\k u=\s(\k0+\k1),\ \k v=\s(\k0+i\k1)$ について、$\ip uv$ と $\ip vu$ を求めよ。両者はどのような関係にあるか。</div><details class="hint"><summary>予備知識（ヒント）</summary><div>左側に来る方だけをブラに直す（係数は複素共役）。あとは分配法則で展開して $\ip ab=\delta_{a,b}$。</div></details><details class="sol"><summary>解答・解説</summary><div><p>ブラを用意する：$\bra u=\s(\bra0+\bra1),\ \bra v=\s(\bra0-i\bra1)$</p>
+$$\begin{aligned}\ip uv&amp;=\tfrac12(\bra0+\bra1)(\k0+i\k1)\\&amp;=\tfrac12(\ip00+i\ip01+\ip10+i\ip11)\\&amp;=\tfrac12(1+0+0+i)=\frac{1+i}{2}\end{aligned}$$
+$$\begin{aligned}\ip vu&amp;=\tfrac12(\bra0-i\bra1)(\k0+\k1)\\&amp;=\tfrac12(\ip00+\ip01-i\ip10-i\ip11)\\&amp;=\tfrac12(1+0-0-i)=\frac{1-i}{2}\end{aligned}$$
+<p class="pt">$\ip vu=\ip uv^*$（互いに複素共役）。</p></div></details></section>
+<section class="card" data-id="1-5"><div class="head"><h3>問題 1-5</h3><label class="chk"><input type="checkbox" class="ok" aria-label="問題 1-5 のチェック">チェック</label></div><div>$c(\k0+2i\k1)$ が規格化されている（$\ip\psi\psi=1$）ような実数 $c&gt;0$ を求めよ。</div><details class="hint"><summary>予備知識（ヒント）</summary><div>$\ip\psi\psi$ は「各係数の絶対値の2乗の和」になる。$|2i|^2=4$。</div></details><details class="sol"><summary>解答・解説</summary><div><p>$\k\psi=c(\k0+2i\k1)$ のブラは $\bra\psi=c(\bra0-2i\bra1)$。</p>
+$$\begin{aligned}\ip\psi\psi&amp;=c^2(\bra0-2i\bra1)(\k0+2i\k1)\\&amp;=c^2\{\ip00+(-2i)(2i)\ip11\}\\&amp;=c^2(1+4)=5c^2\end{aligned}$$
+<p>（$\ip01=\ip10=0$ の項は消える）</p><p>$5c^2=1,\ c&gt;0$ より $$c=\frac1{\sqrt5}$$</p></div></details></section>
+</div>
+<div class="stage t2"><h2 id="s2">第2段：観測確率<small>→演習問題2</small></h2><div class="know"><h3>この段の予備知識</h3>
+<p>状態 $\k\psi$ を観測して $\k x$ が得られる確率は $|\ip x\psi|^2$（＝$\k x$ の係数の絶対値の2乗）。</p>
+<p>$|a+bi|^2=a^2+b^2$。2量子ビットでは $\ip{ab}{a'b'}=\delta_{a,a'}\delta_{b,b'}$。</p></div>
+<section class="card" data-id="2-1"><div class="head"><h3>問題 2-1</h3><label class="chk"><input type="checkbox" class="ok" aria-label="問題 2-1 のチェック">チェック</label></div><div>$\k\psi=\sqrt{\frac13}\k0+i\sqrt{\frac23}\k1$ について、$|\ip0\psi|^2$ と $|\ip1\psi|^2$ を求めよ。</div><details class="hint"><summary>予備知識（ヒント）</summary><div>$\ip0\psi$ は $\k0$ の係数を取り出す操作。$|i|=1$。</div></details><details class="sol"><summary>解答・解説</summary><div><p>$\ip0\psi=\sqrt{\frac13}\ip00+i\sqrt{\frac23}\ip01=\sqrt{\frac13}$</p>
+<p>$\ip1\psi=\sqrt{\frac13}\ip10+i\sqrt{\frac23}\ip11=i\sqrt{\frac23}$</p>
+$$|\ip0\psi|^2=\frac13,\quad|\ip1\psi|^2=\left|i\sqrt{\tfrac23}\right|^2=\frac23$$
+<p class="pt">係数に $i$ があっても確率は実数。確率の和は $\frac13+\frac23=1$。</p></div></details></section>
+<section class="card" data-id="2-2"><div class="head"><h3>問題 2-2</h3><label class="chk"><input type="checkbox" class="ok" aria-label="問題 2-2 のチェック">チェック</label></div><div>$\k\phi=\frac12\k{00}+\frac i2\k{01}-\s\k{11}$ が規格化されていることを確かめ、$\k{00},\k{01},\k{10},\k{11}$ が観測される確率を求めよ。</div><details class="hint"><summary>予備知識（ヒント）</summary><div>規格化の確認＝全係数の絶対値の2乗の和が1。式に現れない基底の係数は0。</div></details><details class="sol"><summary>解答・解説</summary><div>$$\begin{aligned}\ip\phi\phi&amp;=\left|\tfrac12\right|^2+\left|\tfrac i2\right|^2+\left|-\s\right|^2\\&amp;=\tfrac14+\tfrac14+\tfrac12=1\end{aligned}$$
+<p>よって規格化されている。各確率は</p>
+$$\begin{aligned}|\ip{00}\phi|^2&amp;=\tfrac14, &amp; |\ip{01}\phi|^2&amp;=\tfrac14,\\|\ip{10}\phi|^2&amp;=0, &amp; |\ip{11}\phi|^2&amp;=\tfrac12\end{aligned}$$</div></details></section>
+<section class="card" data-id="2-3"><div class="head"><h3>問題 2-3</h3><label class="chk"><input type="checkbox" class="ok" aria-label="問題 2-3 のチェック">チェック</label></div><div>任意の状態 $\k\psi$ について、$\k\psi$ と $-\k\psi$ とで、どの基底状態 $\k x$ の観測確率も変わらないことを示せ。</div><details class="hint"><summary>予備知識（ヒント）</summary><div>定数は内積の外に出せる：$\bra x(c\k\psi)=c\ip x\psi$。また $|cz|^2=|c|^2|z|^2$。</div></details><details class="sol"><summary>解答・解説</summary><div>$$\begin{aligned}|\bra x(-\k\psi)|^2&amp;=|(-1)\ip x\psi|^2\\&amp;=|-1|^2\,|\ip x\psi|^2\\&amp;=|\ip x\psi|^2\end{aligned}$$
+<p>これはどの $x$ でも成り立つ。∎</p>
+<p class="pt">同様に $|e^{i\varphi}|=1$ より、$e^{i\varphi}\k\psi$ と $\k\psi$ の確率も等しい。状態全体に掛かる位相（全体位相）は観測にかからない。</p></div></details></section>
+</div>
+<div class="stage t3"><h2 id="s3">第3段：ゲート演算と量子回路<small>→演習問題3, 4, 5</small></h2><div class="know"><h3>この段の予備知識</h3>
+$$I=\pmqty{1&amp;0\\0&amp;1},\ X=\pmqty{0&amp;1\\1&amp;0},$$ $$Z=\pmqty{1&amp;0\\0&amp;-1},\ H=\s\pmqty{1&amp;1\\1&amp;-1}$$
+<p>回路は<b>左から右</b>へ時間が進む。式では先に作用するゲートほど<b>右</b>に書く。</p><div class="qcw"><svg class="qc" viewBox="0 0 170 40" width="170" height="40" role="img" aria-label="量子回路"><text x="50" y="25.0" text-anchor="end">|ψ⟩<tspan class="sub" dy="4"></tspan></text><path d="M56 20.0H166"/><rect class="box" x="71.0" y="6.0" width="28" height="28" rx="3"/><text class="g" x="85.0" y="25.0" text-anchor="middle">U</text><rect class="box" x="117.0" y="6.0" width="28" height="28" rx="3"/><text class="g" x="131.0" y="25.0" text-anchor="middle">V</text></svg></div><p>この回路の出力は $VU\k\psi$。</p></div>
+<section class="card" data-id="3-1"><div class="head"><h3>問題 3-1</h3><label class="chk"><input type="checkbox" class="ok" aria-label="問題 3-1 のチェック">チェック</label></div><div>行列と列ベクトルの積を計算して、$X\k0,X\k1,Z\k0,Z\k1,H\k0,H\k1$ をケットで書け。</div><details class="hint"><summary>予備知識（ヒント）</summary><div>$\pmqty{a&amp;b\\c&amp;d}\pmqty{x\\y}=\pmqty{ax+by\\cx+dy}$</div></details><details class="sol"><summary>解答・解説</summary><div>$$\begin{aligned}X\k0&amp;=\pmqty{0&amp;1\\1&amp;0}\pmqty{1\\0}=\pmqty{0\\1}=\k1\\X\k1&amp;=\pmqty{0&amp;1\\1&amp;0}\pmqty{0\\1}=\pmqty{1\\0}=\k0\\Z\k0&amp;=\pmqty{1&amp;0\\0&amp;-1}\pmqty{1\\0}=\pmqty{1\\0}=\k0\\Z\k1&amp;=\pmqty{1&amp;0\\0&amp;-1}\pmqty{0\\1}=\pmqty{0\\-1}=-\k1\\H\k0&amp;=\s\pmqty{1\\1}=\s(\k0+\k1)\\H\k1&amp;=\s\pmqty{1\\-1}=\s(\k0-\k1)\end{aligned}$$
+<p class="pt">行列を $\k0$ に掛けると1列目、$\k1$ に掛けると2列目が取り出される。この6つは暗記すると速い。</p></div></details></section>
+<section class="card" data-id="3-2"><div class="head"><h3>問題 3-2</h3><label class="chk"><input type="checkbox" class="ok" aria-label="問題 3-2 のチェック">チェック</label></div><div>$\alpha\k0+\beta\k1$ に $X,Z,H$ をそれぞれ作用させよ。$X$ と $Z$ はそれぞれどのような働きをもつか。</div><details class="hint"><summary>予備知識（ヒント）</summary><div>線形性：$U(\alpha\k0+\beta\k1)=\alpha U\k0+\beta U\k1$。問題3-1の結果を代入する。</div></details><details class="sol"><summary>解答・解説</summary><div>$$\begin{aligned}X(&amp;\alpha\k0+\beta\k1)\\&amp;=\alpha X\k0+\beta X\k1\\&amp;=\alpha\k1+\beta\k0=\beta\k0+\alpha\k1\end{aligned}$$
+$$\begin{aligned}Z(&amp;\alpha\k0+\beta\k1)\\&amp;=\alpha\k0-\beta\k1\end{aligned}$$
+$$\begin{aligned}H(&amp;\alpha\k0+\beta\k1)\\&amp;=\tfrac{\alpha}{\sqrt2}(\k0+\k1)+\tfrac{\beta}{\sqrt2}(\k0-\k1)\\&amp;=\tfrac{\alpha+\beta}{\sqrt2}\k0+\tfrac{\alpha-\beta}{\sqrt2}\k1\end{aligned}$$
+<p class="pt">$X$：$\k0$ と $\k1$ を入れ替える（ビット反転）。$Z$：$\k1$ の係数の符号を反転する（位相反転）。</p></div></details></section>
+<section class="card" data-id="3-3"><div class="head"><h3>問題 3-3</h3><label class="chk"><input type="checkbox" class="ok" aria-label="問題 3-3 のチェック">チェック</label></div><div>次の各回路の出力状態を求めよ。<p>(a)</p><div class="qcw"><svg class="qc" viewBox="0 0 170 40" width="170" height="40" role="img" aria-label="量子回路"><text x="50" y="25.0" text-anchor="end">|0⟩<tspan class="sub" dy="4"></tspan></text><path d="M56 20.0H166"/><rect class="box" x="71.0" y="6.0" width="28" height="28" rx="3"/><text class="g" x="85.0" y="25.0" text-anchor="middle">H</text><rect class="box" x="117.0" y="6.0" width="28" height="28" rx="3"/><text class="g" x="131.0" y="25.0" text-anchor="middle">Z</text></svg></div><p>(b)</p><div class="qcw"><svg class="qc" viewBox="0 0 170 40" width="170" height="40" role="img" aria-label="量子回路"><text x="50" y="25.0" text-anchor="end">|1⟩<tspan class="sub" dy="4"></tspan></text><path d="M56 20.0H166"/><rect class="box" x="71.0" y="6.0" width="28" height="28" rx="3"/><text class="g" x="85.0" y="25.0" text-anchor="middle">X</text><rect class="box" x="117.0" y="6.0" width="28" height="28" rx="3"/><text class="g" x="131.0" y="25.0" text-anchor="middle">H</text></svg></div><p>(c)</p><div class="qcw"><svg class="qc" viewBox="0 0 216 40" width="216" height="40" role="img" aria-label="量子回路"><text x="50" y="25.0" text-anchor="end">|0⟩<tspan class="sub" dy="4"></tspan></text><path d="M56 20.0H212"/><rect class="box" x="71.0" y="6.0" width="28" height="28" rx="3"/><text class="g" x="85.0" y="25.0" text-anchor="middle">H</text><rect class="box" x="117.0" y="6.0" width="28" height="28" rx="3"/><text class="g" x="131.0" y="25.0" text-anchor="middle">Z</text><rect class="box" x="163.0" y="6.0" width="28" height="28" rx="3"/><text class="g" x="177.0" y="25.0" text-anchor="middle">H</text></svg></div></div><details class="hint"><summary>予備知識（ヒント）</summary><div>回路の左のゲートから順に作用させる。1ゲートごとに問題3-1の結果を使う。</div></details><details class="sol"><summary>解答・解説</summary><div><p><b>(a)</b> 式は $ZH\k0$。
+$$\begin{aligned}ZH\k0&amp;=Z\,\s(\k0+\k1)\\&amp;=\s(\k0-\k1)\end{aligned}$$</p>
+<p><b>(b)</b> 式は $HX\k1$。
+$$HX\k1=H\k0=\s(\k0+\k1)$$</p>
+<p><b>(c)</b> 式は $HZH\k0$。(a)の結果にもう一度 $H$ を掛ける。
+$$\begin{aligned}HZH\k0&amp;=H\,\s(\k0-\k1)\\&amp;=\s(H\k0-H\k1)\\&amp;=\tfrac12\{(\k0+\k1)-(\k0-\k1)\}=\k1\end{aligned}$$</p></div></details></section>
+<section class="card" data-id="3-4"><div class="head"><h3>問題 3-4</h3><label class="chk"><input type="checkbox" class="ok" aria-label="問題 3-4 のチェック">チェック</label></div><div>行列の積を計算して、$HZH=X$ および $HXH=Z$ を示せ。これを用いて問題3-3(c)の結果を確かめよ。</div><details class="hint"><summary>予備知識（ヒント）</summary><div>行列の積は結合的なので2つずつ計算する。$\s$ が2回掛かると $\frac12$。</div></details><details class="sol"><summary>解答・解説</summary><div>$$\begin{aligned}HZH&amp;=\tfrac12\pmqty{1&amp;1\\1&amp;-1}\pmqty{1&amp;0\\0&amp;-1}\pmqty{1&amp;1\\1&amp;-1}\\&amp;=\tfrac12\pmqty{1&amp;-1\\1&amp;1}\pmqty{1&amp;1\\1&amp;-1}\\&amp;=\tfrac12\pmqty{0&amp;2\\2&amp;0}=X\end{aligned}$$
+$$\begin{aligned}HXH&amp;=\tfrac12\pmqty{1&amp;1\\1&amp;-1}\pmqty{0&amp;1\\1&amp;0}\pmqty{1&amp;1\\1&amp;-1}\\&amp;=\tfrac12\pmqty{1&amp;1\\-1&amp;1}\pmqty{1&amp;1\\1&amp;-1}\\&amp;=\tfrac12\pmqty{2&amp;0\\0&amp;-2}=Z\end{aligned}$$
+<p>よって $HZH\k0=X\k0=\k1$ となり、問題3-3(c)と一致する。</p></div></details></section>
+<section class="card" data-id="3-5"><div class="head"><h3>問題 3-5</h3><label class="chk"><input type="checkbox" class="ok" aria-label="問題 3-5 のチェック">チェック</label></div><div>状態 $XZH\k1$ を出力する量子回路を描き、その出力状態を求めよ。</div><details class="hint"><summary>予備知識（ヒント）</summary><div>式の<b>右端</b>のゲートが、回路の<b>左端</b>に来る。</div></details><details class="sol"><summary>解答・解説</summary><div><p>作用する順は $H\to Z\to X$ なので、回路は</p><div class="qcw"><svg class="qc" viewBox="0 0 216 40" width="216" height="40" role="img" aria-label="量子回路"><text x="50" y="25.0" text-anchor="end">|1⟩<tspan class="sub" dy="4"></tspan></text><path d="M56 20.0H212"/><rect class="box" x="71.0" y="6.0" width="28" height="28" rx="3"/><text class="g" x="85.0" y="25.0" text-anchor="middle">H</text><rect class="box" x="117.0" y="6.0" width="28" height="28" rx="3"/><text class="g" x="131.0" y="25.0" text-anchor="middle">Z</text><rect class="box" x="163.0" y="6.0" width="28" height="28" rx="3"/><text class="g" x="177.0" y="25.0" text-anchor="middle">X</text></svg></div>$$\begin{aligned}XZH\k1&amp;=XZ\,\s(\k0-\k1)\\&amp;=X\,\s(\k0+\k1)\\&amp;=\s(\k0+\k1)\end{aligned}$$
+<p class="pt">式の左から順に $X,Z,H$ と並べる誤りに注意。</p></div></details></section>
+<section class="card" data-id="3-6"><div class="head"><h3>問題 3-6</h3><label class="chk"><input type="checkbox" class="ok" aria-label="問題 3-6 のチェック">チェック</label></div><div>次の各回路の最後で測定を行う。結果が0となる確率と1となる確率を求めよ。<p>(a)</p><div class="qcw"><svg class="qc" viewBox="0 0 170 40" width="170" height="40" role="img" aria-label="量子回路"><text x="50" y="25.0" text-anchor="end">|0⟩<tspan class="sub" dy="4"></tspan></text><path d="M56 20.0H166"/><rect class="box" x="71.0" y="6.0" width="28" height="28" rx="3"/><text class="g" x="85.0" y="25.0" text-anchor="middle">H</text><rect class="box" x="117.0" y="6.0" width="28" height="28" rx="3"/><path d="M122.0 26.0a9 9 0 0 1 18 0M131.0 26.0l7 -13"/></svg></div><p>(b)</p><div class="qcw"><svg class="qc" viewBox="0 0 216 40" width="216" height="40" role="img" aria-label="量子回路"><text x="50" y="25.0" text-anchor="end">|0⟩<tspan class="sub" dy="4"></tspan></text><path d="M56 20.0H212"/><rect class="box" x="71.0" y="6.0" width="28" height="28" rx="3"/><text class="g" x="85.0" y="25.0" text-anchor="middle">H</text><rect class="box" x="117.0" y="6.0" width="28" height="28" rx="3"/><text class="g" x="131.0" y="25.0" text-anchor="middle">H</text><rect class="box" x="163.0" y="6.0" width="28" height="28" rx="3"/><path d="M168.0 26.0a9 9 0 0 1 18 0M177.0 26.0l7 -13"/></svg></div><p>(c)</p><div class="qcw"><svg class="qc" viewBox="0 0 262 40" width="262" height="40" role="img" aria-label="量子回路"><text x="50" y="25.0" text-anchor="end">|0⟩<tspan class="sub" dy="4"></tspan></text><path d="M56 20.0H258"/><rect class="box" x="71.0" y="6.0" width="28" height="28" rx="3"/><text class="g" x="85.0" y="25.0" text-anchor="middle">H</text><rect class="box" x="117.0" y="6.0" width="28" height="28" rx="3"/><text class="g" x="131.0" y="25.0" text-anchor="middle">Z</text><rect class="box" x="163.0" y="6.0" width="28" height="28" rx="3"/><text class="g" x="177.0" y="25.0" text-anchor="middle">H</text><rect class="box" x="209.0" y="6.0" width="28" height="28" rx="3"/><path d="M214.0 26.0a9 9 0 0 1 18 0M223.0 26.0l7 -13"/></svg></div></div><details class="hint"><summary>予備知識（ヒント）</summary><div>①測定直前の状態を求める → ②各係数の絶対値の2乗をとる。</div></details><details class="sol"><summary>解答・解説</summary><div><p><b>(a)</b> $H\k0=\s\k0+\s\k1$<br>確率はともに $\left|\s\right|^2=\frac12$。<br><b>0：1/2、1：1/2</b></p>
+<p><b>(b)</b> $$\begin{aligned}HH\k0&amp;=\s(H\k0+H\k1)\\&amp;=\tfrac12\{(\k0+\k1)+(\k0-\k1)\}=\k0\end{aligned}$$<b>0：1、1：0</b></p>
+<p><b>(c)</b> 問題3-3(c)より出力は $\k1$。<br><b>0：0、1：1</b></p>
+<p class="pt">(a)は五分五分でも、もう一度 $H$ を掛けた(b)では必ず0になる（$\k1$ の係数が打ち消し合う）。重ね合わせは「どちらかに決まっているが分からない」状態とは異なる。(b)と(c)の違いは途中の $Z$ による符号だけだが、結果が変わる。</p></div></details></section>
+</div>
+<div class="stage t4"><h2 id="s4">第4段：ケットブラ（演算子）<small>→演習問題3, 5</small></h2><div class="know"><h3>この段の予備知識</h3>
+<p>$\kb ab$ は<b>演算子</b>。ケットに掛けると、ブラと隣のケットが内積（数）になる：</p>
+$$(\kb ab)\k c=\k a\ip bc$$
+<p>行列としては「$a$ 行 $b$ 列だけが1」（0から数える）。</p></div>
+<section class="card" data-id="4-1"><div class="head"><h3>問題 4-1</h3><label class="chk"><input type="checkbox" class="ok" aria-label="問題 4-1 のチェック">チェック</label></div><div>$\kb00,\kb01,\kb10,\kb11$ を、列ベクトルと行ベクトルの積として行列で書け。</div><details class="hint"><summary>予備知識（ヒント）</summary><div>(2行1列)×(1行2列)＝2×2行列。$(i,j)$ 成分は「列ベクトルの $i$ 番目 × 行ベクトルの $j$ 番目」。</div></details><details class="sol"><summary>解答・解説</summary><div>$$\begin{aligned}\kb00&amp;=\pmqty{1\\0}\pmqty{1&amp;0}=\pmqty{1&amp;0\\0&amp;0}\\\kb01&amp;=\pmqty{1\\0}\pmqty{0&amp;1}=\pmqty{0&amp;1\\0&amp;0}\\\kb10&amp;=\pmqty{0\\1}\pmqty{1&amp;0}=\pmqty{0&amp;0\\1&amp;0}\\\kb11&amp;=\pmqty{0\\1}\pmqty{0&amp;1}=\pmqty{0&amp;0\\0&amp;1}\end{aligned}$$
+<p class="pt">$\kb ab$ は $a$ 行 $b$ 列の成分だけが1の行列。</p></div></details></section>
+<section class="card" data-id="4-2"><div class="head"><h3>問題 4-2</h3><label class="chk"><input type="checkbox" class="ok" aria-label="問題 4-2 のチェック">チェック</label></div><div>$\kb ab=\k a(\k b)^\dagger$ と $(UV)^\dagger=V^\dagger U^\dagger$ を用いて $(\kb ab)^\dagger=\kb ba$ を示せ。また問題4-1の結果で $(\kb01)^\dagger=\kb10$ を確かめよ。</div><details class="hint"><summary>予備知識（ヒント）</summary><div>積の $\dagger$ は順番が逆になる。$\dagger$ を2回とると元に戻る：$(A^\dagger)^\dagger=A$。</div></details><details class="sol"><summary>解答・解説</summary><div><p>$U=\k a,\ V=(\k b)^\dagger$ とみて公式を使う。</p>
+$$\begin{aligned}(\kb ab)^\dagger&amp;=\left(\k a(\k b)^\dagger\right)^\dagger\\&amp;=\left((\k b)^\dagger\right)^\dagger(\k a)^\dagger\\&amp;=\k b\bra a=\kb ba\end{aligned}$$
+<p>行列で確認（転置＋複素共役）：</p>$$(\kb01)^\dagger=\pmqty{0&amp;1\\0&amp;0}^\dagger=\pmqty{0&amp;0\\1&amp;0}=\kb10$$</div></details></section>
+<section class="card" data-id="4-3"><div class="head"><h3>問題 4-3</h3><label class="chk"><input type="checkbox" class="ok" aria-label="問題 4-3 のチェック">チェック</label></div><div>「ブラとケットが隣り合ったら内積にする」という規則だけで計算せよ。<p>(a) $(\kb01)\k1$<br>(b) $(\kb01)\k0$<br>(c) $(\kb10+\kb01)(\alpha\k0+\beta\k1)$</p></div><details class="hint"><summary>予備知識（ヒント）</summary><div>$\kb ab\,\k c=\k a\,\ip bc=\delta_{b,c}\k a$</div></details><details class="sol"><summary>解答・解説</summary><div><p><b>(a)</b> $\k0\ip11=\k0\cdot1=\k0$</p>
+<p><b>(b)</b> $\k0\ip10=\k0\cdot0=0$（零ベクトル。$\k0$ とは別物）</p>
+<p><b>(c)</b> 4項に展開する。
+$$\begin{aligned}&amp;\alpha\k1\ip00+\beta\k1\ip01\\&amp;\quad+\alpha\k0\ip10+\beta\k0\ip11\\&amp;=\alpha\k1+\beta\k0\end{aligned}$$</p>
+<p class="pt">(c)の演算子は $X$ そのもの。</p></div></details></section>
+<section class="card" data-id="4-4"><div class="head"><h3>問題 4-4</h3><label class="chk"><input type="checkbox" class="ok" aria-label="問題 4-4 のチェック">チェック</label></div><div>$X=\kb10+\kb01,\ Z=\kb00-\kb11$ とする。ケットブラのまま $X^2,XZ,ZX$ を計算し、$X^2=I$ と $ZX=-XZ$ を示せ。ただし $I=\kb00+\kb11$。</div><details class="hint"><summary>予備知識（ヒント）</summary><div>$(\kb ab)(\kb cd)=\delta_{b,c}\kb ad$。内側が一致する組だけ残る。</div></details><details class="sol"><summary>解答・解説</summary><div><p><b>$X^2$</b></p>
+$$\begin{aligned}X^2&amp;=(\kb10+\kb01)(\kb10+\kb01)\\&amp;=\k1\ip01\bra0+\k1\ip00\bra1\\&amp;\quad+\k0\ip11\bra0+\k0\ip10\bra1\\&amp;=\kb11+\kb00=I\end{aligned}$$
+<p><b>$XZ$</b>（内側が一致しない項は0）</p>
+$$\begin{aligned}XZ&amp;=(\kb10+\kb01)(\kb00-\kb11)\\&amp;=\kb10-\kb01\end{aligned}$$
+<p><b>$ZX$</b></p>
+$$\begin{aligned}ZX&amp;=(\kb00-\kb11)(\kb10+\kb01)\\&amp;=\kb01-\kb10\end{aligned}$$
+<p>よって $ZX=-XZ$（反可換）。問題4-1で行列に直すと第3段の $X,Z$ と一致する。</p></div></details></section>
+<section class="card" data-id="4-5"><div class="head"><h3>問題 4-5</h3><label class="chk"><input type="checkbox" class="ok" aria-label="問題 4-5 のチェック">チェック</label></div><div>$H=\sum_{b=0}^1\s\left(\k0+(-1)^b\k1\right)\bra b$ とする。<p>(a) $H$ を4つのケットブラの和に展開せよ。<br>(b) $H\k0$ と $H\k1$ を求めよ。<br>(c) ケットブラの計算で $HH=I$ を示せ。</p></div><details class="hint"><summary>予備知識（ヒント）</summary><div>$\sum$ は $b=0$ と $b=1$ の2項を書き出す。$(-1)^0=1,\ (-1)^1=-1$。</div></details><details class="sol"><summary>解答・解説</summary><div><p><b>(a)</b> $$\begin{aligned}H&amp;=\s(\k0+\k1)\bra0+\s(\k0-\k1)\bra1\\&amp;=\s(\kb00+\kb10+\kb01-\kb11)\end{aligned}$$</p>
+<p><b>(b)</b> 右から $\k0$ を掛けると $\bra0$ の項だけ、$\k1$ なら $\bra1$ の項だけ残る。
+$$H\k0=\s(\k0+\k1),\quad H\k1=\s(\k0-\k1)$$</p>
+<p><b>(c)</b> $\k+=\s(\k0+\k1),\ \k-=\s(\k0-\k1)$ と置くと $H=\k+\bra0+\k-\bra1$。
+$$HH=H\k+\bra0+H\k-\bra1$$
+(b)を使うと
+$$\begin{aligned}H\k+&amp;=\s(H\k0+H\k1)=\tfrac12\cdot2\k0=\k0\\H\k-&amp;=\s(H\k0-H\k1)=\tfrac12\cdot2\k1=\k1\end{aligned}$$
+よって $HH=\kb00+\kb11=I$。∎</p></div></details></section>
+<section class="card" data-id="4-6"><div class="head"><h3>問題 4-6</h3><label class="chk"><input type="checkbox" class="ok" aria-label="問題 4-6 のチェック">チェック</label></div><div>$\alpha\k1-\beta\k0$ に、$ZX$ と $XZ$ をそれぞれ作用させよ。</div><details class="hint"><summary>予備知識（ヒント）</summary><div>右側の演算子が先。$X$ は $\k0\leftrightarrow\k1$、$Z$ は $\k1$ の符号反転。</div></details><details class="sol"><summary>解答・解説</summary><div><p><b>$ZX$</b>（$X$ が先）</p>
+$$\begin{aligned}ZX(\alpha\k1-\beta\k0)&amp;=Z(\alpha\k0-\beta\k1)\\&amp;=\alpha\k0+\beta\k1\end{aligned}$$
+<p><b>$XZ$</b>（$Z$ が先）</p>
+$$\begin{aligned}XZ(\alpha\k1-\beta\k0)&amp;=X(-\alpha\k1-\beta\k0)\\&amp;=-(\alpha\k0+\beta\k1)\end{aligned}$$
+<p class="pt">$ZX=-XZ$ の通り、全体の符号だけが違う。観測確率は同じ（問題2-3）。式として $\alpha\k0+\beta\k1$ に一致させるなら $ZX$。演習問題5(iii)の補正操作に現れる。</p></div></details></section>
+</div>
+<div class="stage t5"><h2 id="s5">第5段：ケット表記と行列表記の対応<small>→演習問題2, 3, 5</small></h2><div class="know"><h3>この段の予備知識</h3>
+<ul><li>ケット ↔ 列ベクトル、ブラ ↔ 行ベクトル（$\dagger$）</li><li>内積 $\ip\phi\psi$ ↔ 行×列＝数</li><li>ケットブラ ↔ 列×行＝行列</li></ul>
+<p>どちらで計算しても結果は同じ。この段では</p>
+$$\k\psi=\tfrac35\k0+\tfrac{4i}5\k1=\pmqty{3/5\\4i/5}$$
+$$\k\phi=\s(\k0-\k1)=\s\pmqty{1\\-1}$$</div>
+<section class="card" data-id="5-1"><div class="head"><h3>問題 5-1</h3><label class="chk"><input type="checkbox" class="ok" aria-label="問題 5-1 のチェック">チェック</label></div><div>内積 $\ip\phi\psi$ を (a)ケット表記、(b)ベクトル表記で計算し、一致を確かめよ。また $|\ip\phi\psi|^2$ を求めよ。<p class="given">$\k\psi=\tfrac35\k0+\tfrac{4i}5\k1,\ \k\phi=\s(\k0-\k1)$</p></div><details class="hint"><summary>予備知識（ヒント）</summary><div>$\ip\phi\psi$ では $\phi$ 側をブラにする。$|3-4i|^2=3^2+4^2$。</div></details><details class="sol"><summary>解答・解説</summary><div><p><b>(a)</b> $\bra\phi=\s(\bra0-\bra1)$</p>
+$$\begin{aligned}\ip\phi\psi&amp;=\s(\bra0-\bra1)\left(\tfrac35\k0+\tfrac{4i}5\k1\right)\\&amp;=\s\left(\tfrac35-\tfrac{4i}5\right)=\frac{3-4i}{5\sqrt2}\end{aligned}$$
+<p><b>(b)</b> $$\begin{aligned}\ip\phi\psi&amp;=\s\pmqty{1&amp;-1}\pmqty{3/5\\4i/5}\\&amp;=\s\left(\tfrac35-\tfrac{4i}5\right)=\frac{3-4i}{5\sqrt2}\end{aligned}$$</p>
+<p>一致する。確率は
+$$|\ip\phi\psi|^2=\frac{|3-4i|^2}{(5\sqrt2)^2}=\frac{9+16}{50}=\frac12$$</p></div></details></section>
+<section class="card" data-id="5-2"><div class="head"><h3>問題 5-2</h3><label class="chk"><input type="checkbox" class="ok" aria-label="問題 5-2 のチェック">チェック</label></div><div>$XZ\k\psi$ を (a)ケット表記、(b)行列表記で計算し、一致を確かめよ。<p class="given">$\k\psi=\tfrac35\k0+\tfrac{4i}5\k1$</p></div><details class="hint"><summary>予備知識（ヒント）</summary><div>右の $Z$ を先に作用させる。$Z$：$\k1$ の符号反転、$X$：$\k0\leftrightarrow\k1$。</div></details><details class="sol"><summary>解答・解説</summary><div><p><b>(a)</b> $$\begin{aligned}Z\k\psi&amp;=(\kb00-\kb11)\k\psi=\tfrac35\k0-\tfrac{4i}5\k1\\XZ\k\psi&amp;=(\kb10+\kb01)\left(\tfrac35\k0-\tfrac{4i}5\k1\right)\\&amp;=\tfrac35\k1-\tfrac{4i}5\k0\end{aligned}$$</p>
+<p><b>(b)</b> $$\begin{aligned}XZ\k\psi&amp;=\pmqty{0&amp;1\\1&amp;0}\pmqty{1&amp;0\\0&amp;-1}\pmqty{3/5\\4i/5}\\&amp;=\pmqty{0&amp;1\\1&amp;0}\pmqty{3/5\\-4i/5}=\pmqty{-4i/5\\3/5}\end{aligned}$$</p>
+<p>これは $-\tfrac{4i}5\k0+\tfrac35\k1$ で、(a)と一致する。</p></div></details></section>
+<section class="card" data-id="5-3"><div class="head"><h3>問題 5-3</h3><label class="chk"><input type="checkbox" class="ok" aria-label="問題 5-3 のチェック">チェック</label></div><div>$P=\kb\phi\phi$ について、(1) $P$ そのもの、(2) $P\k\psi$ を (a)ケット表記、(b)行列表記で求め、一致を確かめよ。<p class="given">$\k\psi=\tfrac35\k0+\tfrac{4i}5\k1,\ \k\phi=\s(\k0-\k1)$</p></div><details class="hint"><summary>予備知識（ヒント）</summary><div>$P\k\psi=\k\phi\,\ip\phi\psi$。内積は数なので先に計算できる（問題5-1）。</div></details><details class="sol"><summary>解答・解説</summary><div><p><b>(a)(1)</b> $$\begin{aligned}P&amp;=\tfrac12(\k0-\k1)(\bra0-\bra1)\\&amp;=\tfrac12(\kb00-\kb01-\kb10+\kb11)\end{aligned}$$</p>
+<p><b>(a)(2)</b> $$\begin{aligned}P\k\psi&amp;=\k\phi\ip\phi\psi\\&amp;=\frac{3-4i}{5\sqrt2}\cdot\s(\k0-\k1)\\&amp;=\frac{3-4i}{10}(\k0-\k1)\end{aligned}$$</p>
+<p><b>(b)(1)</b> $$P=\tfrac12\pmqty{1\\-1}\pmqty{1&amp;-1}=\tfrac12\pmqty{1&amp;-1\\-1&amp;1}$$</p>
+<p><b>(b)(2)</b> $$\begin{aligned}P\k\psi&amp;=\tfrac12\pmqty{1&amp;-1\\-1&amp;1}\pmqty{3/5\\4i/5}\\&amp;=\tfrac12\pmqty{(3-4i)/5\\-(3-4i)/5}=\frac{3-4i}{10}\pmqty{1\\-1}\end{aligned}$$</p>
+<p>(1)(2)とも一致する。ケット表記は $\ip\phi\psi$ を数としてまとめられるので短い。</p></div></details></section>
+<section class="card" data-id="5-4"><div class="head"><h3>問題 5-4</h3><label class="chk"><input type="checkbox" class="ok" aria-label="問題 5-4 のチェック">チェック</label></div><div>$HZH=X$ をケット表記で示せ。次を用いてよい：$H\k0=\s(\k0+\k1),\ H\k1=\s(\k0-\k1),\ \bra0H=(H\k0)^\dagger,\ \bra1H=(H\k1)^\dagger$。</div><details class="hint"><summary>予備知識（ヒント）</summary><div>$Z=\kb00-\kb11$ を代入し、$H$ を左右に分配する。</div></details><details class="sol"><summary>解答・解説</summary><div>$$\begin{aligned}HZH&amp;=H\kb00H-H\kb11H\\&amp;=(H\k0)(H\k0)^\dagger-(H\k1)(H\k1)^\dagger\end{aligned}$$
+<p>第1項と第2項はそれぞれ</p>
+$$\tfrac12(\kb00+\kb01+\kb10+\kb11)$$
+$$\tfrac12(\kb00-\kb01-\kb10+\kb11)$$
+<p>引き算すると $\kb00,\kb11$ は消え、$\kb01,\kb10$ は2倍になる：</p>
+$$HZH=\kb01+\kb10=X\qquad∎$$</div></details></section>
+</div>
+<div class="stage t6"><h2 id="s6">第6段：テンソル積<small>→演習問題1, 2</small></h2><div class="know"><h3>この段の予備知識</h3>
+$$\pmqty{a\\b}\otimes\pmqty{c\\d}=\pmqty{ac\\ad\\bc\\bd}$$
+<p>$\k a\otimes\k b=\k{ab}$。分配法則は使えるが、<b>左右の順番は入れ替えない</b>。</p>
+<p>$(\bra a\otimes\bra b)(\k c\otimes\k d)=\ip ac\ip bd$</p></div>
+<section class="card" data-id="6-1"><div class="head"><h3>問題 6-1</h3><label class="chk"><input type="checkbox" class="ok" aria-label="問題 6-1 のチェック">チェック</label></div><div>$\k0\otimes\k1$ を4成分の列ベクトルで書け。また $\k{ab}$ は上から何番目（0番目から数える）の成分だけが1のベクトルか。</div><details class="hint"><summary>予備知識（ヒント）</summary><div>左のベクトルの各成分に、右のベクトル全体を掛けて縦に並べる。</div></details><details class="sol"><summary>解答・解説</summary><div>$$\k0\otimes\k1=\pmqty{1\\0}\otimes\pmqty{0\\1}=\pmqty{1\cdot0\\1\cdot1\\0\cdot0\\0\cdot1}=\pmqty{0\\1\\0\\0}$$
+<p>同様に調べると $\k{00},\k{01},\k{10},\k{11}$ は 0,1,2,3 番目が1。よって $\k{ab}$ は <b>$(2a+b)$ 番目</b>（2進数 $ab$ を10進数にした番号）。</p></div></details></section>
+<section class="card" data-id="6-2"><div class="head"><h3>問題 6-2</h3><label class="chk"><input type="checkbox" class="ok" aria-label="問題 6-2 のチェック">チェック</label></div><div>$(\k0+\k1)\otimes(\k0-\k1)$ を展開せよ。</div><details class="hint"><summary>予備知識（ヒント）</summary><div>普通の式の展開と同じ。ただし左の因子が1文字目、右の因子が2文字目。</div></details><details class="sol"><summary>解答・解説</summary><div>$$\begin{aligned}&amp;\k0\otimes\k0-\k0\otimes\k1+\k1\otimes\k0-\k1\otimes\k1\\&amp;=\k{00}-\k{01}+\k{10}-\k{11}\end{aligned}$$</div></details></section>
+<section class="card" data-id="6-3"><div class="head"><h3>問題 6-3</h3><label class="chk"><input type="checkbox" class="ok" aria-label="問題 6-3 のチェック">チェック</label></div><div>$\left(\sqrt{\frac13}\k0+i\sqrt{\frac23}\k1\right)^{\otimes2}$ を展開せよ。</div><details class="hint"><summary>予備知識（ヒント）</summary><div>$\otimes2$ は同じ状態2つのテンソル積。係数どうしは普通に掛ける。</div></details><details class="sol"><summary>解答・解説</summary><div><p>4つの係数を計算する：</p>
+$$\begin{aligned}\k{00}&amp;:\ \sqrt{\tfrac13}\sqrt{\tfrac13}=\tfrac13\\\k{01},\k{10}&amp;:\ \sqrt{\tfrac13}\cdot i\sqrt{\tfrac23}=\tfrac{i\sqrt2}{3}\\\k{11}&amp;:\ \left(i\sqrt{\tfrac23}\right)^2=-\tfrac23\end{aligned}$$
+$$=\tfrac13\left(\k{00}+i\sqrt2\k{01}+i\sqrt2\k{10}-2\k{11}\right)$$
+<p class="pt">確認：$\frac{1+2+2+4}{9}=1$。演習問題2(ii)の前半の計算。</p></div></details></section>
+<section class="card" data-id="6-4"><div class="head"><h3>問題 6-4</h3><label class="chk"><input type="checkbox" class="ok" aria-label="問題 6-4 のチェック">チェック</label></div><div>$(\mathbb C^2)^{\otimes3}$ において、$\k{101}$ を10進ラベルで、$\k6$ を2進ラベルで書け。また $\frac12(\k0+\k1)^{\otimes2}$ を10進ラベルで書け。</div><details class="hint"><summary>予備知識（ヒント）</summary><div>3桁の2進数 $x_1x_2x_3=4x_1+2x_2+x_3$。</div></details><details class="sol"><summary>解答・解説</summary><div><p>$101_{(2)}=4+0+1=5$ より $\k{101}=\k5$</p>
+<p>$6=4+2+0=110_{(2)}$ より $\k6=\k{110}$</p>
+$$\begin{aligned}\tfrac12(\k0+\k1)^{\otimes2}&amp;=\tfrac12(\k{00}+\k{01}+\k{10}+\k{11})\\&amp;=\tfrac12(\k0+\k1+\k2+\k3)\\&amp;=\tfrac12\sum_{x=0}^3\k x\end{aligned}$$
+<p class="pt">左辺の $\k0,\k1$ は $\mathbb C^2$ の元、右辺の $\k0,\dots,\k3$ は $(\mathbb C^2)^{\otimes2}$ の元。</p></div></details></section>
+<section class="card" data-id="6-5"><div class="head"><h3>問題 6-5</h3><label class="chk"><input type="checkbox" class="ok" aria-label="問題 6-5 のチェック">チェック</label></div><div>次を計算せよ。<p>(a) $\ip{01}{10}$<br>(b) $\bra{01}\left(\k0\otimes\s(\k0+\k1)\right)$<br>(c) $\bra{10}\left(\k0\otimes\s(\k0+\k1)\right)$</p></div><details class="hint"><summary>予備知識（ヒント）</summary><div>1文字目どうし、2文字目どうしで内積をとって掛ける。</div></details><details class="sol"><summary>解答・解説</summary><div><p><b>(a)</b> $\ip01\ip10=0\cdot0=0$</p>
+<p><b>(b)</b> $$\ip00\cdot\s(\ip10+\ip11)=1\cdot\s(0+1)=\s$$</p>
+<p><b>(c)</b> $$\ip10\cdot\s(\ip00+\ip01)=0\cdot\s=0$$</p></div></details></section>
+</div>
+<div class="stage t7"><h2 id="s7">第7段：複数量子ビット系への1量子ビットゲート<small>→演習問題3, 4, 5</small></h2><div class="know"><h3>この段の予備知識</h3>
+<p>ラベル A の演算子は A のケットだけに、B の演算子は B だけに作用する：</p>
+$$(U_A\otimes V_B)\k a_A\k b_B=(U\k a)_A(V\k b)_B$$
+<p>$X_A$ は $X_A\otimes I_B$ の略。回路では、ある線の上のゲートはその線の量子ビットだけに作用する。上の線が A、下が B。</p></div>
+<section class="card" data-id="7-1"><div class="head"><h3>問題 7-1</h3><label class="chk"><input type="checkbox" class="ok" aria-label="問題 7-1 のチェック">チェック</label></div><div>$X_A\k{10}_{A,B},\ X_B\k{10}_{A,B},\ Z_A\k{10}_{A,B}$ を求めよ。</div><details class="hint"><summary>予備知識（ヒント）</summary><div>$\k{10}_{A,B}$ は A が $\k1$、B が $\k0$。</div></details><details class="sol"><summary>解答・解説</summary><div>$$\begin{aligned}X_A\k{10}&amp;=(X\k1)_A\k0_B=\k{00}_{A,B}\\X_B\k{10}&amp;=\k1_A(X\k0)_B=\k{11}_{A,B}\\Z_A\k{10}&amp;=(Z\k1)_A\k0_B=-\k{10}_{A,B}\end{aligned}$$</div></details></section>
+<section class="card" data-id="7-2"><div class="head"><h3>問題 7-2</h3><label class="chk"><input type="checkbox" class="ok" aria-label="問題 7-2 のチェック">チェック</label></div><div>$H_A\k{10}_{A,B}$ と $H_B\k{10}_{A,B}$ を求めよ。</div><details class="hint"><summary>予備知識（ヒント）</summary><div>$H\k0=\s(\k0+\k1),\ H\k1=\s(\k0-\k1)$</div></details><details class="sol"><summary>解答・解説</summary><div>$$\begin{aligned}H_A\k{10}&amp;=(H\k1)_A\k0_B\\&amp;=\s(\k0-\k1)_A\k0_B\\&amp;=\s(\k{00}-\k{10})_{A,B}\end{aligned}$$
+$$\begin{aligned}H_B\k{10}&amp;=\k1_A(H\k0)_B\\&amp;=\k1_A\,\s(\k0+\k1)_B\\&amp;=\s(\k{10}+\k{11})_{A,B}\end{aligned}$$</div></details></section>
+<section class="card" data-id="7-3"><div class="head"><h3>問題 7-3</h3><label class="chk"><input type="checkbox" class="ok" aria-label="問題 7-3 のチェック">チェック</label></div><div>次の2つの回路の出力状態をそれぞれ式で書いて計算し、等しいことを確かめよ。<p>(a)</p><div class="qcw"><svg class="qc" viewBox="0 0 170 80" width="170" height="80" role="img" aria-label="量子回路"><text x="50" y="25.0" text-anchor="end">|0⟩<tspan class="sub" dy="4">A</tspan></text><path d="M56 20.0H166"/><text x="50" y="65.0" text-anchor="end">|0⟩<tspan class="sub" dy="4">B</tspan></text><path d="M56 60.0H166"/><rect class="box" x="71.0" y="6.0" width="28" height="28" rx="3"/><text class="g" x="85.0" y="25.0" text-anchor="middle">H</text><rect class="box" x="117.0" y="46.0" width="28" height="28" rx="3"/><text class="g" x="131.0" y="65.0" text-anchor="middle">H</text></svg></div><p>(b)</p><div class="qcw"><svg class="qc" viewBox="0 0 170 80" width="170" height="80" role="img" aria-label="量子回路"><text x="50" y="25.0" text-anchor="end">|0⟩<tspan class="sub" dy="4">A</tspan></text><path d="M56 20.0H166"/><text x="50" y="65.0" text-anchor="end">|0⟩<tspan class="sub" dy="4">B</tspan></text><path d="M56 60.0H166"/><rect class="box" x="71.0" y="46.0" width="28" height="28" rx="3"/><text class="g" x="85.0" y="65.0" text-anchor="middle">H</text><rect class="box" x="117.0" y="6.0" width="28" height="28" rx="3"/><text class="g" x="131.0" y="25.0" text-anchor="middle">H</text></svg></div></div><details class="hint"><summary>予備知識（ヒント）</summary><div>左にあるゲートほど先＝式の右側。</div></details><details class="sol"><summary>解答・解説</summary><div><p><b>(a)</b> $H_A$ が先なので $H_BH_A\k{00}$。
+$$\begin{aligned}H_BH_A\k{00}&amp;=H_B\,\s(\k0+\k1)_A\k0_B\\&amp;=\s(\k0+\k1)_A\,\s(\k0+\k1)_B\end{aligned}$$</p>
+<p><b>(b)</b> $H_B$ が先なので $H_AH_B\k{00}$。
+$$\begin{aligned}H_AH_B\k{00}&amp;=H_A\k0_A\,\s(\k0+\k1)_B\\&amp;=\s(\k0+\k1)_A\,\s(\k0+\k1)_B\end{aligned}$$</p>
+<p>両者は等しく、展開すると
+$$\tfrac12(\k{00}+\k{01}+\k{10}+\k{11})_{A,B}=\tfrac12\sum_{x=0}^3\k x$$</p>
+<p class="pt">異なる量子ビットへのゲートは順番を入れ替えてよい（$H_AH_B=H_BH_A$）。</p></div></details></section>
+<section class="card" data-id="7-4"><div class="head"><h3>問題 7-4</h3><label class="chk"><input type="checkbox" class="ok" aria-label="問題 7-4 のチェック">チェック</label></div><div>次の回路の出力状態を式で書き、計算せよ。<div class="qcw"><svg class="qc" viewBox="0 0 170 80" width="170" height="80" role="img" aria-label="量子回路"><text x="50" y="25.0" text-anchor="end">|1⟩<tspan class="sub" dy="4">A</tspan></text><path d="M56 20.0H166"/><text x="50" y="65.0" text-anchor="end">|0⟩<tspan class="sub" dy="4">B</tspan></text><path d="M56 60.0H166"/><rect class="box" x="71.0" y="6.0" width="28" height="28" rx="3"/><text class="g" x="85.0" y="25.0" text-anchor="middle">H</text><rect class="box" x="71.0" y="46.0" width="28" height="28" rx="3"/><text class="g" x="85.0" y="65.0" text-anchor="middle">X</text><rect class="box" x="117.0" y="6.0" width="28" height="28" rx="3"/><text class="g" x="131.0" y="25.0" text-anchor="middle">Z</text></svg></div></div><details class="hint"><summary>予備知識（ヒント）</summary><div>線ごと（量子ビットごと）に別々に計算して、最後にテンソル積にする。</div></details><details class="sol"><summary>解答・解説</summary><div><p>出力は $Z_AH_AX_B\k{10}_{A,B}$。</p>
+<p>A：$ZH\k1=Z\,\s(\k0-\k1)=\s(\k0+\k1)$<br>B：$X\k0=\k1$</p>
+$$\s(\k0+\k1)_A\k1_B=\s(\k{01}+\k{11})_{A,B}$$</div></details></section>
+<section class="card" data-id="7-5"><div class="head"><h3>問題 7-5</h3><label class="chk"><input type="checkbox" class="ok" aria-label="問題 7-5 のチェック">チェック</label></div><div>状態 $H_BZ_AX_A\k{00}_{A,B}$ を出力する量子回路を描き、その出力状態を求めよ。</div><details class="hint"><summary>予備知識（ヒント）</summary><div>添字が線を表す。同じ線の上では、式の右のゲートを回路の左に置く。</div></details><details class="sol"><summary>解答・解説</summary><div><p>A は $X\to Z$ の順、B は $H$。回路の例：</p><div class="qcw"><svg class="qc" viewBox="0 0 216 80" width="216" height="80" role="img" aria-label="量子回路"><text x="50" y="25.0" text-anchor="end">|0⟩<tspan class="sub" dy="4">A</tspan></text><path d="M56 20.0H212"/><text x="50" y="65.0" text-anchor="end">|0⟩<tspan class="sub" dy="4">B</tspan></text><path d="M56 60.0H212"/><rect class="box" x="71.0" y="6.0" width="28" height="28" rx="3"/><text class="g" x="85.0" y="25.0" text-anchor="middle">X</text><rect class="box" x="117.0" y="6.0" width="28" height="28" rx="3"/><text class="g" x="131.0" y="25.0" text-anchor="middle">Z</text><rect class="box" x="163.0" y="46.0" width="28" height="28" rx="3"/><text class="g" x="177.0" y="65.0" text-anchor="middle">H</text></svg></div><p>（$H$ は B の線上のどの位置でもよい）</p>
+<p>A：$ZX\k0=Z\k1=-\k1$<br>B：$H\k0=\s(\k0+\k1)$</p>
+$$\begin{aligned}\text{出力}&amp;=-\k1_A\,\s(\k0+\k1)_B\\&amp;=-\s(\k{10}+\k{11})_{A,B}\end{aligned}$$
+<p class="pt">全体の符号 $-1$ は観測にかからない（問題2-3）。</p></div></details></section>
+<section class="card" data-id="7-6"><div class="head"><h3>問題 7-6</h3><label class="chk"><input type="checkbox" class="ok" aria-label="問題 7-6 のチェック">チェック</label></div><div>次の3量子ビット回路の出力状態を式で書き、計算せよ。<div class="qcw"><svg class="qc" viewBox="0 0 124 120" width="124" height="120" role="img" aria-label="量子回路"><text x="50" y="25.0" text-anchor="end">|1⟩<tspan class="sub" dy="4">A</tspan></text><path d="M56 20.0H120"/><text x="50" y="65.0" text-anchor="end">|0⟩<tspan class="sub" dy="4">PA</tspan></text><path d="M56 60.0H120"/><text x="50" y="105.0" text-anchor="end">|1⟩<tspan class="sub" dy="4">PB</tspan></text><path d="M56 100.0H120"/><rect class="box" x="71.0" y="6.0" width="28" height="28" rx="3"/><text class="g" x="85.0" y="25.0" text-anchor="middle">H</text><rect class="box" x="71.0" y="86.0" width="28" height="28" rx="3"/><text class="g" x="85.0" y="105.0" text-anchor="middle">X</text></svg></div></div><details class="hint"><summary>予備知識（ヒント）</summary><div>ゲートがない線の状態はそのまま残る。</div></details><details class="sol"><summary>解答・解説</summary><div><p>出力は $H_AX_{P_B}\k1_A\k0_{P_A}\k1_{P_B}$。</p>
+<p>A：$H\k1=\s(\k0-\k1)$<br>$P_A$：$\k0$ のまま<br>$P_B$：$X\k1=\k0$</p>
+$$\begin{aligned}&amp;\s(\k0-\k1)_A\k0_{P_A}\k0_{P_B}\\&amp;=\s(\k{000}-\k{100})_{A,P_A,P_B}\end{aligned}$$</div></details></section>
+</div>
+<div class="stage t8"><h2 id="s8">第8段：2量子ビットゲート<small>→演習問題3, 4, 5</small></h2><div class="know"><h3>この段の予備知識</h3>
+<p>回路の ● は制御、⊕ は標的。CP は ● どうしを線で結ぶ。添字は「制御, 標的」の順。</p>
+<p>$\mathrm{CNOT}_{A,B}$（A が制御）</p><div class="qcw"><svg class="qc" viewBox="0 0 124 80" width="124" height="80" role="img" aria-label="量子回路"><text x="50" y="25.0" text-anchor="end">|a⟩<tspan class="sub" dy="4">A</tspan></text><path d="M56 20.0H120"/><text x="50" y="65.0" text-anchor="end">|b⟩<tspan class="sub" dy="4">B</tspan></text><path d="M56 60.0H120"/><path d="M85.0 20.0V60.0"/><circle class="dot" cx="85.0" cy="20.0" r="4.5"/><circle class="box" cx="85.0" cy="60.0" r="10"/><path d="M75.0 60.0H95.0M85.0 50.0V70.0"/></svg></div>$$\kb00_A\otimes I_B+\kb11_A\otimes X_B$$
+<p>$\mathrm{CNOT}_{B,A}$（B が制御）</p><div class="qcw"><svg class="qc" viewBox="0 0 124 80" width="124" height="80" role="img" aria-label="量子回路"><text x="50" y="25.0" text-anchor="end">|a⟩<tspan class="sub" dy="4">A</tspan></text><path d="M56 20.0H120"/><text x="50" y="65.0" text-anchor="end">|b⟩<tspan class="sub" dy="4">B</tspan></text><path d="M56 60.0H120"/><path d="M85.0 60.0V20.0"/><circle class="dot" cx="85.0" cy="60.0" r="4.5"/><circle class="box" cx="85.0" cy="20.0" r="10"/><path d="M75.0 20.0H95.0M85.0 10.0V30.0"/></svg></div>$$\kb00_B\otimes I_A+\kb11_B\otimes X_A$$
+<p>$\mathrm{CP}_{A,B}$</p><div class="qcw"><svg class="qc" viewBox="0 0 124 80" width="124" height="80" role="img" aria-label="量子回路"><text x="50" y="25.0" text-anchor="end">|a⟩<tspan class="sub" dy="4">A</tspan></text><path d="M56 20.0H120"/><text x="50" y="65.0" text-anchor="end">|b⟩<tspan class="sub" dy="4">B</tspan></text><path d="M56 60.0H120"/><path d="M85.0 20.0V60.0"/><circle class="dot" cx="85.0" cy="20.0" r="4.5"/><circle class="dot" cx="85.0" cy="60.0" r="4.5"/></svg></div>$$\kb00_A\otimes I_B+\kb11_A\otimes Z_B$$
+<p><b>要するに</b>：CNOT は制御が1の項だけ標的を反転。CP は両方が1の項にだけ $-1$。</p></div>
+<section class="card" data-id="8-1"><div class="head"><h3>問題 8-1</h3><label class="chk"><input type="checkbox" class="ok" aria-label="問題 8-1 のチェック">チェック</label></div><div>問題4-1の結果と行列のテンソル積を用いて次を示せ。
+<p>(a) $\mathrm{CNOT}_{A,B}=\pmqty{1&amp;0&amp;0&amp;0\\0&amp;1&amp;0&amp;0\\0&amp;0&amp;0&amp;1\\0&amp;0&amp;1&amp;0}$<br>(b) $\mathrm{CP}_{A,B}=\pmqty{1&amp;0&amp;0&amp;0\\0&amp;1&amp;0&amp;0\\0&amp;0&amp;1&amp;0\\0&amp;0&amp;0&amp;-1}$</p></div><details class="hint"><summary>予備知識（ヒント）</summary><div>$$\pmqty{a&amp;b\\c&amp;d}\otimes M=\pmqty{aM&amp;bM\\cM&amp;dM}$$（$M$ は2×2行列。4×4は2×2のブロック4つ）</div></details><details class="sol"><summary>解答・解説</summary><div><p>$\kb00=\pmqty{1&amp;0\\0&amp;0},\ \kb11=\pmqty{0&amp;0\\0&amp;1}$ より</p>
+$$\kb00\otimes I=\pmqty{I&amp;0\\0&amp;0}$$ $$\kb11\otimes M=\pmqty{0&amp;0\\0&amp;M}$$
+<p>足すと、左上ブロックが $I$、右下ブロックが $M$ になる：</p>$$\pmqty{I&amp;0\\0&amp;M}$$
+<p><b>(a)</b> $M=X$ を入れると</p>$$\pmqty{1&amp;0&amp;0&amp;0\\0&amp;1&amp;0&amp;0\\0&amp;0&amp;0&amp;1\\0&amp;0&amp;1&amp;0}$$
+<p><b>(b)</b> $M=Z$ を入れると</p>$$\pmqty{1&amp;0&amp;0&amp;0\\0&amp;1&amp;0&amp;0\\0&amp;0&amp;1&amp;0\\0&amp;0&amp;0&amp;-1}$$
+<p class="pt">(a)は演習問題3(i)を逆向きにたどったもの。</p></div></details></section>
+<section class="card" data-id="8-2"><div class="head"><h3>問題 8-2</h3><label class="chk"><input type="checkbox" class="ok" aria-label="問題 8-2 のチェック">チェック</label></div><div>問題8-1の行列を用いて、(a) $\mathrm{CNOT}_{A,B}$、(b) $\mathrm{CP}_{A,B}$ を $\k{00},\k{01},\k{10},\k{11}$ に作用させた結果を求めよ。</div><details class="hint"><summary>予備知識（ヒント）</summary><div>$\k{ab}$ は $(2a+b)$ 番目だけが1。行列を掛けると、その番号の<b>列</b>が取り出される（0から数える）。</div></details><details class="sol"><summary>解答・解説</summary><div><p>例：$\k{10}$（2番目）</p>
+$$\pmqty{1&amp;0&amp;0&amp;0\\0&amp;1&amp;0&amp;0\\0&amp;0&amp;0&amp;1\\0&amp;0&amp;1&amp;0}\pmqty{0\\0\\1\\0}=\pmqty{0\\0\\0\\1}=\k{11}$$
+<p><b>(a)</b> 各列を読むと</p>
+$$\begin{aligned}\k{00}&amp;\to\k{00}, &amp; \k{01}&amp;\to\k{01},\\\k{10}&amp;\to\k{11}, &amp; \k{11}&amp;\to\k{10}\end{aligned}$$
+<p>A が1のときだけ B が反転。</p>
+<p><b>(b)</b> 対角行列なので対角成分が掛かるだけ</p>
+$$\begin{aligned}\k{00}&amp;\to\k{00}, &amp; \k{01}&amp;\to\k{01},\\\k{10}&amp;\to\k{10}, &amp; \k{11}&amp;\to-\k{11}\end{aligned}$$
+<p>両方が1のときだけ $-1$。</p></div></details></section>
+<section class="card" data-id="8-3"><div class="head"><h3>問題 8-3</h3><label class="chk"><input type="checkbox" class="ok" aria-label="問題 8-3 のチェック">チェック</label></div><div>行列を使わず、ケットブラの定義式と内積だけで、$\mathrm{CNOT}_{A,B}$ と $\mathrm{CP}_{A,B}$ を4つの基底に作用させ、問題8-2との一致を確かめよ。</div><details class="hint"><summary>予備知識（ヒント）</summary><div>A のブラは A のケットと内積をとる。$\ip0a_A$ と $\ip1a_A$ のどちらか一方だけが1。</div></details><details class="sol"><summary>解答・解説</summary><div><p>$\k{ab}$ に作用させる一般形（$M=X$ または $Z$）：</p>
+$$\k0\ip0a_A\,(I\k b)_B+\k1\ip1a_A\,(M\k b)_B$$
+<p>$a=0$ なら第1項だけ → $\k0_A\k b_B$<br>$a=1$ なら第2項だけ → $\k1_A(M\k b)_B$</p>
+<p><b>(a) CNOT</b>（$M=X$）</p>
+$$\begin{aligned}\k{00}&amp;\to\k0\k0=\k{00}\\\k{01}&amp;\to\k0\k1=\k{01}\\\k{10}&amp;\to\k1(X\k0)=\k{11}\\\k{11}&amp;\to\k1(X\k1)=\k{10}\end{aligned}$$
+<p><b>(b) CP</b>（$M=Z$）</p>
+$$\begin{aligned}\k{00}&amp;\to\k{00}\\\k{01}&amp;\to\k{01}\\\k{10}&amp;\to\k1(Z\k0)=\k{10}\\\k{11}&amp;\to\k1(Z\k1)=-\k{11}\end{aligned}$$
+<p>すべて問題8-2と一致する。</p></div></details></section>
+<section class="card" data-id="8-4"><div class="head"><h3>問題 8-4</h3><label class="chk"><input type="checkbox" class="ok" aria-label="問題 8-4 のチェック">チェック</label></div><div>次の回路の出力状態を計算せよ。<p>(a) $\mathrm{CNOT}_{A,B}H_A\k{00}_{A,B}$</p><div class="qcw"><svg class="qc" viewBox="0 0 170 80" width="170" height="80" role="img" aria-label="量子回路"><text x="50" y="25.0" text-anchor="end">|0⟩<tspan class="sub" dy="4">A</tspan></text><path d="M56 20.0H166"/><text x="50" y="65.0" text-anchor="end">|0⟩<tspan class="sub" dy="4">B</tspan></text><path d="M56 60.0H166"/><rect class="box" x="71.0" y="6.0" width="28" height="28" rx="3"/><text class="g" x="85.0" y="25.0" text-anchor="middle">H</text><path d="M131.0 20.0V60.0"/><circle class="dot" cx="131.0" cy="20.0" r="4.5"/><circle class="box" cx="131.0" cy="60.0" r="10"/><path d="M121.0 60.0H141.0M131.0 50.0V70.0"/></svg></div><p>(b) $\mathrm{CNOT}_{B,A}H_B\k{10}_{A,B}$</p><div class="qcw"><svg class="qc" viewBox="0 0 170 80" width="170" height="80" role="img" aria-label="量子回路"><text x="50" y="25.0" text-anchor="end">|1⟩<tspan class="sub" dy="4">A</tspan></text><path d="M56 20.0H166"/><text x="50" y="65.0" text-anchor="end">|0⟩<tspan class="sub" dy="4">B</tspan></text><path d="M56 60.0H166"/><rect class="box" x="71.0" y="46.0" width="28" height="28" rx="3"/><text class="g" x="85.0" y="65.0" text-anchor="middle">H</text><path d="M131.0 60.0V20.0"/><circle class="dot" cx="131.0" cy="60.0" r="4.5"/><circle class="box" cx="131.0" cy="20.0" r="10"/><path d="M121.0 20.0H141.0M131.0 10.0V30.0"/></svg></div></div><details class="hint"><summary>予備知識（ヒント）</summary><div>先に $H$、次に CNOT。CNOT は重ね合わせの各項に別々に適用する。</div></details><details class="sol"><summary>解答・解説</summary><div><p><b>(a)</b> $H_A\k{00}=\s(\k{00}+\k{10})$<br>CNOT（A が制御）：$\k{00}\to\k{00},\ \k{10}\to\k{11}$</p>
+$$\text{出力}=\s(\k{00}+\k{11})_{A,B}$$
+<p>演習問題4(ii)の状態。</p>
+<p><b>(b)</b> $H_B\k{10}=\s(\k{10}+\k{11})$<br>CNOT（<b>B が制御</b>）：$\k{10}\to\k{10}$（B=0）、$\k{11}\to\k{01}$（B=1 なので A を反転）</p>
+$$\text{出力}=\s(\k{10}+\k{01})_{A,B}$$
+<p class="pt">演習問題3(ii)の状態。● が下の線なら添字は B, A の順。</p></div></details></section>
+<section class="card" data-id="8-5"><div class="head"><h3>問題 8-5</h3><label class="chk"><input type="checkbox" class="ok" aria-label="問題 8-5 のチェック">チェック</label></div><div>次の回路の出力状態を計算し、エンタングルしているか答えよ。$$\mathrm{CP}_{A,B}H_AH_B\k{00}_{A,B}$$<div class="qcw"><svg class="qc" viewBox="0 0 170 80" width="170" height="80" role="img" aria-label="量子回路"><text x="50" y="25.0" text-anchor="end">|0⟩<tspan class="sub" dy="4">A</tspan></text><path d="M56 20.0H166"/><text x="50" y="65.0" text-anchor="end">|0⟩<tspan class="sub" dy="4">B</tspan></text><path d="M56 60.0H166"/><rect class="box" x="71.0" y="6.0" width="28" height="28" rx="3"/><text class="g" x="85.0" y="25.0" text-anchor="middle">H</text><rect class="box" x="71.0" y="46.0" width="28" height="28" rx="3"/><text class="g" x="85.0" y="65.0" text-anchor="middle">H</text><path d="M131.0 20.0V60.0"/><circle class="dot" cx="131.0" cy="20.0" r="4.5"/><circle class="dot" cx="131.0" cy="60.0" r="4.5"/></svg></div></div><details class="hint"><summary>予備知識（ヒント）</summary><div>問題7-3の結果に CP を掛ける。積の形に分解できるかは問題9-2の判定法（$ad\ne bc$ ならエンタングル）。</div></details><details class="sol"><summary>解答・解説</summary><div><p>問題7-3より</p>$$H_AH_B\k{00}=\tfrac12(\k{00}+\k{01}+\k{10}+\k{11})$$
+<p>CP は $\k{11}$ の項だけに $-1$ を掛ける：</p>$$\tfrac12(\k{00}+\k{01}+\k{10}-\k{11})_{A,B}$$
+<p>$a=b=c=\frac12,\ d=-\frac12$ より $ad=-\frac14\ne bc=\frac14$。<br><b>エンタングルしている。</b>（演習問題4(iv)の状態）</p></div></details></section>
+<section class="card" data-id="8-6"><div class="head"><h3>問題 8-6</h3><label class="chk"><input type="checkbox" class="ok" aria-label="問題 8-6 のチェック">チェック</label></div><div>次の回路の出力状態を計算せよ。$$H_A\mathrm{CNOT}_{A,P_A}\k1_A\k0_{P_A}\k1_{P_B}$$<div class="qcw"><svg class="qc" viewBox="0 0 170 120" width="170" height="120" role="img" aria-label="量子回路"><text x="50" y="25.0" text-anchor="end">|1⟩<tspan class="sub" dy="4">A</tspan></text><path d="M56 20.0H166"/><text x="50" y="65.0" text-anchor="end">|0⟩<tspan class="sub" dy="4">PA</tspan></text><path d="M56 60.0H166"/><text x="50" y="105.0" text-anchor="end">|1⟩<tspan class="sub" dy="4">PB</tspan></text><path d="M56 100.0H166"/><path d="M85.0 20.0V60.0"/><circle class="dot" cx="85.0" cy="20.0" r="4.5"/><circle class="box" cx="85.0" cy="60.0" r="10"/><path d="M75.0 60.0H95.0M85.0 50.0V70.0"/><rect class="box" x="117.0" y="6.0" width="28" height="28" rx="3"/><text class="g" x="131.0" y="25.0" text-anchor="middle">H</text></svg></div></div><details class="hint"><summary>予備知識（ヒント）</summary><div>CNOT が先、H が後。$P_B$ には何も作用しない。</div></details><details class="sol"><summary>解答・解説</summary><div><p>① CNOT：制御 A が1なので $P_A$ が反転</p>$$\k1_A\k0_{P_A}\k1_{P_B}\to\k1_A\k1_{P_A}\k1_{P_B}$$
+<p>② $H_A$：$\k1_A\to\s(\k0-\k1)_A$</p>
+$$\begin{aligned}&amp;\s(\k0-\k1)_A\k1_{P_A}\k1_{P_B}\\&amp;=\s(\k{011}-\k{111})_{A,P_A,P_B}\end{aligned}$$
+<p class="pt">演習問題5(ii)は、この回路の入力を重ね合わせ状態にしたもの。</p></div></details></section>
+<section class="card" data-id="8-7"><div class="head"><h3>問題 8-7</h3><label class="chk"><input type="checkbox" class="ok" aria-label="問題 8-7 のチェック">チェック</label></div><div>$\k\psi=\frac1{\sqrt3}(\k{00}+\k{01}+\k{11})_{A,B}$ について求めよ。<p>(a) $(\kb00_A\otimes I_B)\k\psi$<br>(b) $(\kb11_A\otimes X_B)\k\psi$<br>(c) $\mathrm{CNOT}_{A,B}\k\psi$（(a)(b)を用いよ）</p></div><details class="hint"><summary>予備知識（ヒント）</summary><div>$\kb00_A$ は「A が0の項だけを残す」、$\kb11_A$ は「A が1の項だけを残す」。</div></details><details class="sol"><summary>解答・解説</summary><div><p><b>(a)</b> A が0の項は $\k{00},\k{01}$</p>$$\frac1{\sqrt3}(\k{00}+\k{01})$$
+<p><b>(b)</b> A が1の項は $\k{11}$。その B に $X$</p>$$\frac1{\sqrt3}\k1_A(X\k1)_B=\frac1{\sqrt3}\k{10}$$
+<p><b>(c)</b> CNOT の定義から(a)＋(b)</p>$$\frac1{\sqrt3}(\k{00}+\k{01}+\k{10})_{A,B}$$</div></details></section>
+<section class="card" data-id="8-8"><div class="head"><h3>問題 8-8</h3><label class="chk"><input type="checkbox" class="ok" aria-label="問題 8-8 のチェック">チェック</label></div><div>$\mathrm{CNOT}_{B,A}=\kb00_B\otimes I_A+\kb11_B\otimes X_A$ の定義式に代入して計算せよ。<p>(a) $\mathrm{CNOT}_{B,A}\k{01}_{A,B}$<br>(b) $\mathrm{CNOT}_{B,A}\k{10}_{A,B}$</p></div><details class="hint"><summary>予備知識（ヒント）</summary><div>演算子で B が先に書かれていても、ケットの並び（左が A、右が B）は変えない。ラベルで対応させる。</div></details><details class="sol"><summary>解答・解説</summary><div><p><b>(a)</b> A=0、B=1</p>
+$$\begin{aligned}&amp;(I\k0)_A\,\k0\ip01_B+(X\k0)_A\,\k1\ip11_B\\&amp;=0+\k1_A\k1_B=\k{11}_{A,B}\end{aligned}$$
+<p><b>(b)</b> A=1、B=0</p>
+$$\begin{aligned}&amp;(I\k1)_A\,\k0\ip00_B+(X\k1)_A\,\k1\ip10_B\\&amp;=\k1_A\k0_B+0=\k{10}_{A,B}\end{aligned}$$
+<p class="pt">制御の B が1のときだけ、標的の A が反転する。問題8-4(b)と一致。</p></div></details></section>
+</div>
+<div class="stage t9"><h2 id="s9">第9段：因数分解と並べ替え<small>→演習問題4, 5</small></h2><div class="know"><h3>この段の予備知識</h3>
+<ul><li>片方の量子ビットの値（0か1）でまとめると整理できる。</li><li>$\k\alpha_A\otimes\k\beta_B$ の形に書けない状態を<b>エンタングル状態</b>という。</li><li>$\k0_A(\cdots)_B+\k1_A(\cdots)_B$ でカッコ内を規格化すると、前の係数の $|\ |^2$ が A の測定確率。</li></ul></div>
+<section class="card" data-id="9-1"><div class="head"><h3>問題 9-1</h3><label class="chk"><input type="checkbox" class="ok" aria-label="問題 9-1 のチェック">チェック</label></div><div>$\frac12(\k{00}+\k{01}-\k{10}-\k{11})_{A,B}$ を $\k\cdot_A\otimes\k\cdot_B$ の形に分解せよ。</div><details class="hint"><summary>予備知識（ヒント）</summary><div>A の値でまとめ、B の部分が共通になればくくり出せる。</div></details><details class="sol"><summary>解答・解説</summary><div>$$\begin{aligned}&amp;\tfrac12\{\k0_A(\k0+\k1)_B-\k1_A(\k0+\k1)_B\}\\&amp;=\tfrac12(\k0-\k1)_A(\k0+\k1)_B\\&amp;=\s(\k0-\k1)_A\otimes\s(\k0+\k1)_B\end{aligned}$$</div></details></section>
+<section class="card" data-id="9-2"><div class="head"><h3>問題 9-2</h3><label class="chk"><input type="checkbox" class="ok" aria-label="問題 9-2 のチェック">チェック</label></div><div>$(p\k0+q\k1)\otimes(r\k0+s\k1)=a\k{00}+b\k{01}+c\k{10}+d\k{11}$ ならば $ad=bc$ となることを示せ。これを用いて次がエンタングルしていることを示せ。$$\s(\k{00}+\k{11}),$$ $$\tfrac12(\k{00}+\k{01}+\k{10}-\k{11})$$</div><details class="hint"><summary>予備知識（ヒント）</summary><div>左辺を展開して係数を比較する。後半は対偶「$ad\ne bc$ なら積の形に書けない」。</div></details><details class="sol"><summary>解答・解説</summary><div><p>左辺を展開すると</p>$$pr\k{00}+ps\k{01}+qr\k{10}+qs\k{11}$$
+<p>係数比較で $a=pr,\ b=ps,\ c=qr,\ d=qs$。よって</p>$$ad=pqrs=bc\qquad∎$$
+<p>対偶より、$ad\ne bc$ ならば積の形に分解できない。</p>
+<p>① $a=d=\s,\ b=c=0$<br>$ad=\frac12\ne0=bc$</p>
+<p>② $a=b=c=\frac12,\ d=-\frac12$<br>$ad=-\frac14\ne\frac14=bc$</p>
+<p>どちらもエンタングルしている（演習問題4(ii),(iv)の状態）。</p></div></details></section>
+<section class="card" data-id="9-3"><div class="head"><h3>問題 9-3</h3><label class="chk"><input type="checkbox" class="ok" aria-label="問題 9-3 のチェック">チェック</label></div><div>$\k\psi=\frac12(\k{00}+\k{01}+\k{10}-\k{11})_{A,B}$ を $\k0_A\otimes(\cdots)_B+\k1_A\otimes(\cdots)_B$ の形に整理せよ。さらに、A を測定して0が得られる確率と、そのときの B の状態を求めよ。</div><details class="hint"><summary>予備知識（ヒント）</summary><div>確率は、A が0の項すべての $|\text{係数}|^2$ の和。測定後の B は、残った部分を規格化したもの。</div></details><details class="sol"><summary>解答・解説</summary><div>$$\k\psi=\tfrac12\{\k0_A(\k0+\k1)_B+\k1_A(\k0-\k1)_B\}$$
+<p>B の部分を規格化する（$\frac12=\s\cdot\s$）：</p>
+$$\begin{aligned}\k\psi={}&amp;\s\k0_A\otimes\s(\k0+\k1)_B\\&amp;+\s\k1_A\otimes\s(\k0-\k1)_B\end{aligned}$$
+<p>A で0が出る確率は $\left|\s\right|^2=\frac12$。<br>（確認：$\frac14+\frac14=\frac12$）</p>
+<p>このとき B の状態は $\s(\k0+\k1)_B$。</p></div></details></section>
+<section class="card" data-id="9-4"><div class="head"><h3>問題 9-4</h3><label class="chk"><input type="checkbox" class="ok" aria-label="問題 9-4 のチェック">チェック</label></div><div>次の $\k\chi$（$|\alpha|^2+|\beta|^2=1$）に対して $H_A\k\chi$ を求め、A の値ごとに整理せよ。また A を測定して0が得られる確率を求めよ。
+$$\begin{aligned}\k\chi={}&amp;\s\k0_A(\alpha\k0+\beta\k1)_B\\&amp;+\s\k1_A(\alpha\k1+\beta\k0)_B\end{aligned}$$</div><details class="hint"><summary>予備知識（ヒント）</summary><div>A のケットだけを $H$ で置き換える → 展開して $\k0_A,\k1_A$ でまとめ直す。</div></details><details class="sol"><summary>解答・解説</summary><div><p>$\k0_A\to\s(\k0+\k1)_A,\ \k1_A\to\s(\k0-\k1)_A$ と置き換える：</p>
+$$\begin{aligned}H_A\k\chi={}&amp;\tfrac12(\k0+\k1)_A(\alpha\k0+\beta\k1)_B\\&amp;+\tfrac12(\k0-\k1)_A(\beta\k0+\alpha\k1)_B\end{aligned}$$
+<p>$\k0_A$ の相手は和：$(\alpha+\beta)\k0+(\alpha+\beta)\k1$<br>$\k1_A$ の相手は差：$(\alpha-\beta)\k0-(\alpha-\beta)\k1$</p>
+$$\begin{aligned}H_A\k\chi={}&amp;\tfrac{\alpha+\beta}{2}\k0_A(\k0+\k1)_B\\&amp;+\tfrac{\alpha-\beta}{2}\k1_A(\k0-\k1)_B\end{aligned}$$
+<p>A で0が出る確率は、$\k{00},\k{01}$ の係数から</p>
+$$\left|\tfrac{\alpha+\beta}{2}\right|^2\times2=\frac{|\alpha+\beta|^2}{2}$$
+<p class="pt">演習問題5(ii)では同じ並べ替えを3量子ビット（A と $P_A$ の値ごと）で行う。</p></div></details></section>
+</div><script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+const macros={"\\k":"\\left|#1\\right\\rangle","\\bra":"\\left\\langle #1\\right|","\\ip":"\\langle #1|#2\\rangle","\\kb":"|#1\\rangle\\langle #2|","\\s":"\\tfrac{1}{\\sqrt{2}}","\\pmqty":"\\begin{pmatrix}#1\\end{pmatrix}"};
+if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],macros,throwOnError:false});
+const $=i=>document.getElementById(i), sols=document.querySelectorAll('details.sol'), cards=[...document.querySelectorAll('section.card')];
+$('openAll').addEventListener('click',()=>keep(()=>sols.forEach(d=>d.open=true)));
+$('closeAll').addEventListener('click',()=>keep(()=>document.querySelectorAll('details').forEach(d=>d.open=false)));
+function keep(f){const c=cards.find(e=>e.getBoundingClientRect().bottom>110), y=c.getBoundingClientRect().top; f(); if(scrollY>300)scrollBy(0,c.getBoundingClientRect().top-y)}
+let done=[];try{const v=JSON.parse(localStorage.getItem('braket-done'));if(Array.isArray(v))done=v}catch(e){}
+function draw(){let n=0;cards.forEach(c=>{const on=done.includes(c.dataset.id);n+=on;c.classList.toggle('done',on);c.querySelector('.ok').checked=on});
+const t=cards.length;$('fill').style.width=100*n/t+'%';
+$('msg').textContent=n+' / '+t+'問　'+(n===t?'🏆 全問制覇！おめでとう！':n>=t*.75?'ゴールは目の前！':n>=t/2?'折り返し突破！この調子！':n>=10?'いいペース！':n?'ナイススタート！':'まずは1問！')}
+cards.forEach(c=>c.querySelector('.ok').addEventListener('change',e=>{const i=c.dataset.id;done=done.filter(x=>x!==i);if(e.target.checked)done.push(i);try{localStorage.setItem('braket-done',JSON.stringify(done))}catch(e){}draw()}));
+draw();
+</script></main></body></html>
